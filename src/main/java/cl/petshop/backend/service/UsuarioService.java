@@ -194,11 +194,11 @@ public class UsuarioService {
 
         if (run == null ||
                 run.isBlank() ||
-                run.trim().length() > 20) {
+                run.trim().length() > 20 || !runValido(normalizarRun(run))) {
 
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "El RUN es obligatorio y no puede superar 20 caracteres"
+                    "El RUN no es válido"
             );
         }
 
@@ -268,10 +268,10 @@ public class UsuarioService {
                     }
                 });
 
-        String run = datos.getRun().trim();
+        String run = normalizarRun(datos.getRun());
 
-        usuarioRepository.findByRun(run)
-                .ifPresent(existente -> {
+        usuarioRepository.findByRunNormalizado(run)
+                .forEach(existente -> {
 
                     if (!existente.getId().equals(idActual)) {
                         throw new ResponseStatusException(
@@ -282,12 +282,32 @@ public class UsuarioService {
                 });
     }
 
+    private boolean runValido(String run) {
+        if (!run.matches("[0-9]{6,8}[0-9K]")) return false;
+        int suma = 0;
+        for (int i = run.length() - 2, m = 2; i >= 0; i--, m = m == 7 ? 2 : m + 1) {
+            suma += (run.charAt(i) - '0') * m;
+        }
+        int resto = 11 - suma % 11;
+        char esperado = resto == 11 ? '0' : resto == 10 ? 'K' : (char) ('0' + resto);
+        return run.charAt(run.length() - 1) == esperado;
+    }
+
+    private String normalizarRun(String run) {
+        return run.trim().replace(".", "").replace("-", "").toUpperCase(Locale.ROOT);
+    }
+
     // Copiar datos personales
     private void copiarDatos(
             Usuario usuario,
             Usuario datos) {
 
-        usuario.setRun(datos.getRun().trim());
+        usuario.setRun(normalizarRun(datos.getRun()));
+        usuario.setFechaNacimiento(datos.getFechaNacimiento());
+        usuario.setTelefono(datos.getTelefono());
+        usuario.setRegion(datos.getRegion());
+        usuario.setComuna(datos.getComuna());
+        usuario.setDireccion(datos.getDireccion());
         usuario.setNombre(datos.getNombre().trim());
         usuario.setApellidos(datos.getApellidos().trim());
 

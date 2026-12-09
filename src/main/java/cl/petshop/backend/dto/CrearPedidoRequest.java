@@ -27,7 +27,7 @@ public record CrearPedidoRequest(
         String correoEntrega,
 
         @NotBlank(message = "La calle es obligatoria")
-        @Size(max = 200)
+        @Size(max = 300)
         String calle,
 
         @Size(max = 100)

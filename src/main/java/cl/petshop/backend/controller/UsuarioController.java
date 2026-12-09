@@ -117,6 +117,11 @@ public class UsuarioController {
         usuario.setNombre(datos.nombre());
         usuario.setApellidos(datos.apellidos());
         usuario.setCorreo(datos.correo());
+        usuario.setFechaNacimiento(datos.fechaNacimiento());
+        usuario.setTelefono(datos.telefono());
+        usuario.setRegion(datos.region());
+        usuario.setComuna(datos.comuna());
+        usuario.setDireccion(datos.direccion());
         usuario.setRol(datos.rol());
 
         return usuario;

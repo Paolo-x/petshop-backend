@@ -54,6 +54,11 @@ public class AuthController {
         usuario.setNombre(datos.nombre());
         usuario.setApellidos(datos.apellidos());
         usuario.setCorreo(datos.correo());
+        usuario.setFechaNacimiento(datos.fechaNacimiento());
+        usuario.setTelefono(datos.telefono());
+        usuario.setRegion(datos.region());
+        usuario.setComuna(datos.comuna());
+        usuario.setDireccion(datos.direccion());
 
         return UsuarioResponse.desde(usuarioService.registrarCliente(
                 usuario,
@@ -136,7 +141,8 @@ public class AuthController {
                 usuario.getNombre(),
                 usuario.getApellidos(),
                 usuario.getCorreo(),
-                usuario.getRol().name()
+                usuario.getRol().name(),
+                usuario.getRegion(), usuario.getComuna(), usuario.getDireccion()
         );
     }
 

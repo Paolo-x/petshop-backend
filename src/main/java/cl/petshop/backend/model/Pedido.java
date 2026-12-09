@@ -48,7 +48,7 @@ public class Pedido {
     @Column(nullable = false, length = 100)
     private String correoEntrega;
 
-    @Column(nullable = false, length = 200)
+    @Column(nullable = false, length = 300)
     private String calle;
 
     @Column(length = 100)

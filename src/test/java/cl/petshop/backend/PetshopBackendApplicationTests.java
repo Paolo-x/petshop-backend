@@ -269,7 +269,7 @@ class PetshopBackendApplicationTests {
 		String token = iniciarSesion(correo);
 		mvc.perform(put(API + "/usuarios/{id}", id).with(rol("ADMINISTRADOR"))
 				.contentType(MediaType.APPLICATION_JSON).content("""
-						{"run":"90.000.018-9","nombre":"Nueva","apellidos":"Cuenta","correo":"%s","rol":"CLIENTE"}
+						{"run":"90.000.018-9","nombre":"Nueva","apellidos":"Cuenta","correo":"%s","rol":"CLIENTE","region":"Región Metropolitana","comuna":"Puente Alto","direccion":"Calle de prueba 123","telefono":"912345678","fechaNacimiento":"2000-01-01"}
 						""".formatted(correo)))
 				.andExpect(status().isOk()).andExpect(jsonPath("$.nombre").value("Nueva"));
 		mvc.perform(post(API + "/auth/refresh").header("Authorization", "Bearer " + token))
@@ -298,7 +298,7 @@ class PetshopBackendApplicationTests {
 	private long crearUsuario(String run, String correo, String rol) throws Exception {
 		var respuesta = mvc.perform(post(API + "/usuarios").with(rol("ADMINISTRADOR"))
 				.contentType(MediaType.APPLICATION_JSON).content("""
-						{"run":"%s","nombre":"Prueba","apellidos":"PetShop","correo":"%s","contrasena":"ClaveDemo21!","rol":"%s"}
+						{"run":"%s","nombre":"Prueba","apellidos":"PetShop","correo":"%s","contrasena":"ClaveDemo21!","rol":"%s","region":"Región Metropolitana","comuna":"Puente Alto","direccion":"Calle de prueba 123","telefono":"912345678","fechaNacimiento":"2000-01-01"}
 						""".formatted(run, correo, rol)))
 				.andExpect(status().isCreated()).andExpect(jsonPath("$.rol").value(rol))
 				.andExpect(jsonPath("$.contrasenaHash").doesNotExist()).andReturn().getResponse();
@@ -329,10 +329,11 @@ class PetshopBackendApplicationTests {
 	private void registrarCliente(String run, String correo) throws Exception {
 		mvc.perform(post(API + "/auth/registro").contentType(MediaType.APPLICATION_JSON)
 				.content("""
-						{"run":"%s","nombre":"Prueba","apellidos":"PetShop","correo":"%s","contrasena":"ClaveDemo21!"}
+						{"run":"%s","nombre":"Prueba","apellidos":"PetShop","correo":"%s","contrasena":"ClaveDemo21!","region":"Región Metropolitana","comuna":"Puente Alto","direccion":"Calle de prueba 123","telefono":"912345678","fechaNacimiento":"2000-01-01"}
 						""".formatted(run, correo)))
 				.andExpect(status().isCreated()).andExpect(jsonPath("$.rol").value("CLIENTE"))
-				.andExpect(jsonPath("$.contrasena").doesNotExist()).andExpect(jsonPath("$.contrasenaHash").doesNotExist());
+				.andExpect(jsonPath("$.direccion").value("Calle de prueba 123"))
+                .andExpect(jsonPath("$.contrasena").doesNotExist()).andExpect(jsonPath("$.contrasenaHash").doesNotExist());
 	}
 
 	private String iniciarSesion(String correo) throws Exception {
@@ -340,7 +341,9 @@ class PetshopBackendApplicationTests {
 				.content("""
 						{"correo":"%s","contrasena":"ClaveDemo21!"}
 						""".formatted(correo)))
-				.andExpect(status().isOk()).andReturn().getResponse();
+				.andExpect(status().isOk()).andExpect(jsonPath("$.direccion").value("Calle de prueba 123"))
+                .andExpect(jsonPath("$.region").value("Región Metropolitana"))
+                .andExpect(jsonPath("$.comuna").value("Puente Alto")).andReturn().getResponse();
 		return json.readTree(respuesta.getContentAsString()).path("token").asString();
 	}
 }

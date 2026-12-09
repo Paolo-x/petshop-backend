@@ -3,6 +3,7 @@ package cl.petshop.backend.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "usuario")
@@ -37,8 +38,38 @@ public class Usuario {
     @Column(nullable = false, length = 20)
     private Rol rol = Rol.CLIENTE;
 
+    @Column(name = "fecha_nacimiento")
+    private LocalDate fechaNacimiento;
+
+    @Column(length = 9)
+    private String telefono;
+
+    @Column(length = 100)
+    private String region;
+
+    @Column(length = 100)
+    private String comuna;
+
+    @Column(length = 300)
+    private String direccion;
+
     public Usuario() {
     }
+
+    public LocalDate getFechaNacimiento() { return fechaNacimiento; }
+    public void setFechaNacimiento(LocalDate fechaNacimiento) { this.fechaNacimiento = fechaNacimiento; }
+
+    public String getTelefono() { return telefono; }
+    public void setTelefono(String telefono) { this.telefono = telefono; }
+
+    public String getRegion() { return region; }
+    public void setRegion(String region) { this.region = region; }
+
+    public String getComuna() { return comuna; }
+    public void setComuna(String comuna) { this.comuna = comuna; }
+
+    public String getDireccion() { return direccion; }
+    public void setDireccion(String direccion) { this.direccion = direccion; }
 
     public Long getId() {
         return id;

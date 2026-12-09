@@ -15,7 +15,10 @@ public record AuthResponse(
 
         String correo,
 
-        String rol
+        String rol,
+        String region,
+        String comuna,
+        String direccion
 
 ) {
 }
